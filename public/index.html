@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геопрятки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="/lib/mapillary/mapillary.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <div class="logo">Гео<b>прятки</b></div>
+  <div id="phase"></div>
+  <div id="timer"></div>
+</header>
+
+<main>
+  <!-- Вход -->
+  <section id="s-home" class="screen">
+    <div class="hero">
+      <h1>Спрячься на планете.<br>Найди друзей по панораме.</h1>
+      <p>Команды прячутся где угодно на уличных панорамах Mapillary, а потом угадывают, где спрятались остальные. Чем ближе метка, тем больше очков. Чем дальше промахнулись по вам, тем больше очков вам.</p>
+      <label>Твоё имя <input id="name" maxlength="20" autocomplete="nickname"></label>
+      <div class="row">
+        <button id="btn-create" class="big">Создать комнату</button>
+      </div>
+      <div class="row">
+        <input id="code" maxlength="4" placeholder="КОД" autocomplete="off">
+        <button id="btn-join" class="big ghost">Войти</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Лобби -->
+  <section id="s-lobby" class="screen">
+    <div class="lobby-head">
+      <div>Код комнаты <span id="room-code" class="code"></span> <button id="btn-copy" class="small ghost">Скопировать ссылку</button></div>
+      <p class="muted">Отправь код или ссылку друзьям. Выберите команды и жмите «Начать».</p>
+    </div>
+    <div id="teams" class="teams"></div>
+    <div id="host-settings" class="settings"></div>
+    <p id="no-key" class="warn" hidden>На сервере не задан токен Mapillary (MAPILLARY_TOKEN): панорамы не загрузятся. Как его получить бесплатно, написано в README.</p>
+  </section>
+
+  <!-- Игра: прятки / поиски -->
+  <section id="s-play" class="screen">
+    <div class="play">
+      <div class="panowrap"><div id="pano"></div><div id="pano-msg" class="placeholder" hidden></div></div>
+      <div class="side">
+        <div id="tabs" class="tabs"></div>
+        <div id="map" class="map"></div>
+        <div id="play-info" class="info"></div>
+        <div class="row">
+          <button id="btn-action" class="big"></button>
+          <button id="btn-ready" class="big ghost"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Результаты -->
+  <section id="s-result" class="screen">
+    <div class="result">
+      <div id="rmap" class="map rmap"></div>
+      <div class="rside">
+        <h2 id="r-title"></h2>
+        <div id="r-table"></div>
+        <h3>Общий счёт</h3>
+        <div id="r-scores"></div>
+        <div class="row" id="r-host"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script src="/config.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/lib/leaflet/leaflet.js"></script>
+<script src="/lib/vectorgrid/Leaflet.VectorGrid.bundled.min.js"></script>
+<script src="/lib/mapillary/mapillary.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
